@@ -18,6 +18,7 @@ import { useVision } from "./hooks/useVision";
 import { useImageGeneration } from "./hooks/useImageGeneration";
 import { useObjectScan } from "./hooks/useObjectScan";
 import { useSketchToReal } from "./hooks/useSketchToReal";
+import { useUnityChat } from "./hooks/useUnityChat";
 import { useFaceAnalysis } from "./hooks/useFaceAnalysis";
 import { useMapPopup } from "./hooks/useMapPopup";
 
@@ -122,6 +123,17 @@ function App() {
       // Trigger the agent to actually voice the acknowledgement. Reads from a
       // ref so this callback identity is stable and the socket never reconnects.
       sendUserMessageRef.current?.(message);
+    }, []),
+  });
+
+  // Unity Chat: listen for text/voice prompts Unity sends over the same XR
+  // socket ({type:"chat", data:<text>}) and forward them to the ElevenLabs
+  // agent as a user turn so it responds out loud — identical to the user
+  // having spoken the prompt. Reads from a ref so the socket never reconnects
+  // when the agent's send function identity changes.
+  useUnityChat({
+    onChat: useCallback((text: string) => {
+      sendUserMessageRef.current?.(text);
     }, []),
   });
   const mapPopup = useMapPopup();
