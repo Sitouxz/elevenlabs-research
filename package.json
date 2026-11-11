@@ -1,7 +1,7 @@
 {
   "name": "elevenlabs-research",
   "private": true,
-  "version": "0.4.8",
+  "version": "0.4.9",
   "type": "module",
   "scripts": {
     "setup:mediapipe": "node scripts/setup-mediapipe.mjs",
